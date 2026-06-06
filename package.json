@@ -1,0 +1,79 @@
+{
+  "name": "convoy-ai",
+  "version": "0.1.0",
+  "description": "A lightweight, production-grade framework for building multi-agent LLM systems: intelligent LLM routing, a uniform agent loop, provider abstraction, streaming, memory and cost tracking.",
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "author": "Damien AUBRY",
+  "homepage": "https://github.com/damienaubry/convoy-ai#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/damienaubry/convoy-ai.git"
+  },
+  "bugs": {
+    "url": "https://github.com/damienaubry/convoy-ai/issues"
+  },
+  "keywords": [
+    "llm",
+    "agents",
+    "multi-agent",
+    "ai",
+    "openai",
+    "anthropic",
+    "router",
+    "orchestration",
+    "tool-calling",
+    "streaming"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke:publish": "node scripts/smoke-publish.mjs",
+    "example:basic": "tsx --env-file-if-exists=.env examples/basic/index.ts",
+    "example:full": "tsx --env-file-if-exists=.env examples/full/server.ts",
+    "example:cli": "tsx --env-file-if-exists=.env examples/cli/chat.ts",
+    "example:web": "tsx --env-file-if-exists=.env examples/web/server.ts",
+    "example:worker": "tsx --env-file-if-exists=.env examples/worker/index.ts"
+  },
+  "peerDependencies": {
+    "@anthropic-ai/sdk": ">=0.30.0",
+    "openai": ">=4.60.0"
+  },
+  "peerDependenciesMeta": {
+    "openai": {
+      "optional": true
+    },
+    "@anthropic-ai/sdk": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^0.101.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.10.0",
+    "express": "^4.22.2",
+    "openai": "^6.42.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}
